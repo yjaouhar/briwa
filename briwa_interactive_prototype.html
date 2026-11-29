@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Briwa | Interactive Ad Studio — Prototype</title>
+    <style>
+:root{--blue:#1264df;--blue2:#0c4fb8;--ink:#14213d;--muted:#66758f;--line:#dce6f7;--pale:#f3f7ff;--white:#fff;--green:#159b63;--shadow:0 12px 34px rgba(23,70,140,.09)}
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.topin{max-width:1280px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:9px;font-size:25px;font-weight:900;color:#123d91;direction:ltr}.logo{width:35px;height:35px;border-radius:11px;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:900;font-size:21px}.nav{display:flex;gap:22px;color:#42516d;font-size:14px}.nav span:first-child{color:var(--blue);font-weight:800}.user{width:36px;height:36px;border-radius:50%;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;font-weight:bold}
+.wrap{max-width:1280px;margin:26px auto;padding:0 20px 40px}.progress{display:flex;align-items:center;justify-content:center;gap:0;margin:0 auto 26px;max-width:850px}.step{display:flex;align-items:center;gap:9px;color:#8794aa;font-size:13px;font-weight:700;white-space:nowrap}.step .num{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#e5ebf5;color:#6c7890}.step.active{color:var(--blue)}.step.active .num,.step.done .num{background:var(--blue);color:#fff}.line{height:2px;background:#dbe4f3;width:clamp(30px,10vw,125px);margin:0 13px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}.page{display:none}.page.active{display:block}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.pagehead h1{font-size:23px;margin:0 0 7px}.sub{color:var(--muted);font-size:14px;line-height:1.8}.tag{background:#eaf2ff;color:var(--blue);padding:7px 11px;border-radius:30px;font-size:12px;font-weight:800;white-space:nowrap}
+.editorgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);gap:18px}.stagepanel{padding:14px}.stage{position:relative;width:100%;aspect-ratio:1.69/1;border-radius:13px;overflow:hidden;background:#dce7f7;border:1px solid #cbd9ef;direction:ltr}.stagebg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.stage:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(255,255,255,.35);border-radius:13px}
+.zone{position:absolute;z-index:2;border:2px solid #1670ed;border-radius:7px;background:rgba(255,255,255,.94);box-shadow:0 5px 18px rgba(0,0,0,.18);overflow:hidden;touch-action:none;cursor:move;display:flex;align-items:center;justify-content:center}.zone.tv{left:3.2%;top:1%;width:19%;height:25%;transform:perspective(500px) rotateY(-5deg)}.zone.green{left:54.8%;top:8.4%;width:31.5%;height:50%;clip-path:polygon(0% 0%, 100% 0%, 91% 91%,76% 91% ,75% 80% ,66% 82%,65% 88% ,46% 89%,44% 100%,34% 95% ,20% 63%,0% 56%);border-radius:4px;background:rgba(255,255,255,.95)}.zone .adcontent{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;transform-origin:center;pointer-events:none;z-index:1;background:#fff}.zone .placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;background:rgba(255,255,255,.92);font-size:clamp(10px,1.5vw,16px);font-weight:800;color:#53627a;text-align:center;line-height:1.5;padding:5px}.zone .zonecap{position:absolute;top:5px;right:5px;background:rgba(12,45,100,.82);color:#fff;font-size:10px;padding:4px 7px;border-radius:20px;z-index:3;pointer-events:none}
+.zone.off{display:none}.zone.selected{outline:2px dashed #fff;outline-offset:-6px}.stagehint{position:absolute;bottom:10px;left:10px;background:rgba(9,31,70,.76);color:#fff;padding:6px 10px;border-radius:20px;font-size:11px;z-index:3}
+.uploadcards{display:grid;gap:13px}.uploadcard{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}.uploadtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.uploadtop strong{font-size:15px}.mini{font-size:11px;color:var(--muted)}.drop{border:1.5px dashed #b7c9e8;border-radius:11px;background:#f8faff;padding:14px;text-align:center;display:block;color:#53627a;cursor:pointer}.drop:hover{border-color:var(--blue);background:#f0f6ff}.drop b{display:block;color:var(--blue);margin-bottom:4px}.drop small{font-size:11px}.drop input{display:none}.fileline{font-size:12px;color:var(--green);margin-top:8px;overflow-wrap:anywhere}.controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.ctl{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 10px;color:#31517f;font-size:12px}.ctl:hover{background:#edf4ff;border-color:#a9c5f2}.ctl.primary{background:var(--blue);border-color:var(--blue);color:#fff}.ctl:disabled{opacity:.4;cursor:not-allowed}.checkrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.checkrow label{display:flex;align-items:center;gap:6px;background:#f5f8ff;border:1px solid var(--line);padding:8px 11px;border-radius:9px;font-size:13px}.checkrow input{accent-color:var(--blue)}
+.quantity{display:flex;align-items:center;justify-content:space-between;margin-top:13px;padding:12px;background:#f7f9fe;border:1px solid var(--line);border-radius:12px}.qtyctrl{display:flex;align-items:center;gap:12px}.qtyctrl button{width:30px;height:30px;border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:8px;font-weight:bold}.qtyctrl b{min-width:20px;text-align:center}.total{font-weight:900;color:var(--blue);font-size:19px}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.btn{border:0;border-radius:11px;padding:12px 20px;font-weight:800}.btn.blue{background:var(--blue);color:#fff}.btn.blue:hover{background:var(--blue2)}.btn.ghost{background:#eef3fb;color:#405574}.btn.green{background:var(--green);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.bankbox{background:#f3f7ff;border:1px solid var(--line);border-radius:13px;padding:17px;line-height:2}.bankbox .bankname{font-size:19px;font-weight:900;color:#173d83}.bankdetail{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dce6f7;padding:6px 0;font-size:14px}.bankdetail:last-child{border:0}.notice{margin-top:12px;padding:11px 13px;border-radius:10px;background:#fff8e7;color:#805b11;font-size:12px;line-height:1.8}.receipt{margin-top:15px}.receiptpreview{display:none;margin-top:10px;align-items:center;gap:10px;color:var(--green);font-size:12px}.receiptpreview img{width:65px;height:55px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:14px}.summarycard{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}.summarycard h3{margin:0 0 12px;font-size:15px}.thumbs{display:flex;gap:10px;flex-wrap:wrap}.thumb{width:145px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f5f8ff}.thumb img,.thumb video{width:100%;height:85px;object-fit:cover;display:block}.thumb span{display:block;padding:7px;font-size:12px;font-weight:bold}.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #edf1f8;font-size:13px}.kv:last-child{border:0}.message{width:100%;min-height:105px;border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical;outline:none}.message:focus{border-color:var(--blue)}.success{text-align:center;padding:45px 20px}.successicon{width:76px;height:76px;background:#e6f7ef;color:var(--green);border-radius:50%;display:grid;place-items:center;font-size:38px;margin:0 auto 17px}.status{display:inline-flex;align-items:center;gap:8px;background:#fff6df;color:#8b650c;border:1px solid #f0dfb0;border-radius:30px;padding:9px 14px;font-weight:800;font-size:13px;margin:12px 0}.footnote{color:#8793a7;font-size:11px;line-height:1.7;margin-top:13px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#14213d;color:#fff;padding:11px 16px;border-radius:10px;z-index:30;display:none;font-size:13px;box-shadow:var(--shadow)}
+@media(max-width:900px){.editorgrid{grid-template-columns:1fr}.cols2,.summary{grid-template-columns:1fr}.nav{display:none}.stage{aspect-ratio:1.35/1}.progress{justify-content:flex-start;overflow:auto;padding-bottom:5px}.line{min-width:24px;margin:0 7px}.step{font-size:11px}.panel{padding:15px}.pagehead h1{font-size:20px}}
+@media(max-width:520px){.wrap{padding:0 11px 25px;margin:16px auto}.topin{padding:11px 14px}.brand{font-size:21px}.stage{aspect-ratio:1.1/1}.zone.tv{left:3%;top:5%;width:23%;height:22%  polygon(1% -9%, 100% 28%, 98% 100%, 4% 88%);}.zone.green{left:54%;top:8%;width:34%;height:32%}.actions{flex-direction:column-reverse}.btn{width:100%}.pagehead{flex-direction:column}.tag{white-space:normal}}
+</style>
+  </head>
+  <body>
+    <header class="top"><div class="topin"><div class="brand"><span
+            class="logo">▶</span> Briwa</div><nav
+          class="nav"><span>الرئيسية</span><span>معاينة
+            الخدمة</span><span>الأسعار</span><span>الأسئلة
+            الشائعة</span><span>تواصل معنا</span></nav><div
+          class="user">●</div></div></header>
+    <main class="wrap">
+      <div class="progress" id="progress">
+        <div class="step active" data-step="1"><span
+            class="num">1</span><span>إعداد الإعلانات</span></div><div
+          class="line"></div>
+        <div class="step" data-step="2"><span class="num">2</span><span>معلومات
+            الدفع</span></div><div class="line"></div>
+        <div class="step" data-step="3"><span class="num">3</span><span>مراجعة
+            الطلب</span></div>
+      </div>
+
+      <section class="page active" id="page1">
+        <div class="pagehead"><div><h1>جهّز إعلانك وشاهد كيف سيظهر</h1><div
+              class="sub">ارفع إعلانك في المكان الذي تريده، ثم عدّل حجمه وموضعه
+              داخل مساحة العرض.</div></div><span class="tag">معاينة تفاعلية
+            تجريبية</span></div>
+        <div class="editorgrid">
+          <div class="panel stagepanel">
+            <div class="stage" id="stage">
+              <img class="stagebg"
+                src="./res/photo.png"
+                alt="مشهد الفيديو">
+              <div class="zone tv selected" id="zone-tv" data-zone="tv"><span
+                  class="zonecap">إعلان شاشة التلفاز</span><div
+                  class="placeholder">إعلانك سيظهر هنا</div></div>
+              <div class="zone green" id="zone-green" data-zone="green"><span
+                  class="zonecap">إعلان الشاشة الخضراء</span><div
+                  class="placeholder">إعلانك هنا</div></div>
+              <div class="stagehint">اسحب الإعلان داخل الإطار لتغيير موضعه</div>
+            </div>
+            <div class="checkrow">
+              <label><input type="checkbox" id="use-tv" checked> شاشة
+                التلفاز</label>
+              <label><input type="checkbox" id="use-green" checked> الشاشة
+                الخضراء</label>
+            </div>
+            <div class="quantity"><span>سعر الفيديو الواحد حسب الاختيار</span><b
+                id="unit-price">400 DH</b></div>
+            <div class="quantity"><span>عدد الفيديوهات</span><div
+                class="qtyctrl"><button id="minus">−</button><b
+                  id="qty">3</b><button id="plus">+</button></div></div>
+            <div class="quantity"><span>المبلغ الإجمالي</span><span
+                class="total" id="total">900 DH</span></div>
+            <div class="footnote">* الأسعار المقترحة لكل فيديو: التلفاز 150 DH،
+              الشاشة الخضراء 300 DH، والاثنان معاً 400 DH. يلزم تأكيدها من صاحب
+              الموقع.</div>
+          </div>
+          <div class="uploadcards">
+            <div class="uploadcard" id="card-tv">
+              <div class="uploadtop"><strong>إعلان شاشة التلفاز</strong><span
+                  class="mini">الصورة أو الفيديو الأول</span></div>
+              <label class="drop"><b>＋ اختر ملف الإعلان</b><small>JPG أو PNG أو
+                  MP4 أو WebM</small><input type="file" id="file-tv"
+                  accept="image/*,video/mp4,video/webm"></label>
+              <div class="fileline" id="name-tv">لم يتم اختيار ملف بعد</div>
+              <div class="controls"><button class="ctl" data-action="in"
+                  data-target="tv">تكبير +</button><button class="ctl"
+                  data-action="out" data-target="tv">تصغير −</button><button
+                  class="ctl" data-action="left"
+                  data-target="tv">←</button><button class="ctl"
+                  data-action="right" data-target="tv">→</button><button
+                  class="ctl" data-action="up"
+                  data-target="tv">↑</button><button class="ctl"
+                  data-action="down" data-target="tv">↓</button><button
+                  class="ctl" data-action="reset" data-target="tv">إعادة
+                  ضبط</button></div>
+            </div>
+            <div class="uploadcard" id="card-green">
+              <div class="uploadtop"><strong>إعلان الشاشة الخضراء</strong><span
+                  class="mini">الصورة أو الفيديو الثاني</span></div>
+              <label class="drop"><b>＋ اختر ملف الإعلان</b><small>JPG أو PNG أو
+                  MP4 أو WebM</small><input type="file" id="file-green"
+                  accept="image/*,video/mp4,video/webm"></label>
+              <div class="fileline" id="name-green">لم يتم اختيار ملف بعد</div>
+              <div class="controls"><button class="ctl" data-action="in"
+                  data-target="green">تكبير +</button><button class="ctl"
+                  data-action="out" data-target="green">تصغير −</button><button
+                  class="ctl" data-action="left"
+                  data-target="green">←</button><button class="ctl"
+                  data-action="right" data-target="green">→</button><button
+                  class="ctl" data-action="up"
+                  data-target="green">↑</button><button class="ctl"
+                  data-action="down" data-target="green">↓</button><button
+                  class="ctl" data-action="reset" data-target="green">إعادة
+                  ضبط</button></div>
+            </div>
+            <div class="uploadcard"><strong>ملاحظة</strong><p class="sub"
+                style="margin:7px 0 0">يمكنك اختيار شاشة واحدة أو الشاشتين معاً.
+                لكل مساحة إعلان ملف وتحكم مستقل.</p></div>
+          </div>
+        </div>
+        <div class="actions"><button class="btn ghost"
+            onclick="resetAll()">إعادة ضبط المعاينة</button><button
+            class="btn blue" onclick="goPayment()">التالي: معلومات الدفع
+            ←</button></div>
+      </section>
+
+      <section class="page" id="page2">
+        <div class="pagehead"><div><h1>معلومات الدفع</h1><div class="sub">راجع
+              المبلغ، ثم أتمم التحويل وارفع صورة وصل الأداء.</div></div><span
+            class="tag">الخطوة 2 من 3</span></div>
+        <div class="cols2">
+          <div class="panel">
+            <h3 style="margin-top:0">معلومات التحويل البنكي</h3>
+            <div class="bankbox"><div class="bankname">معلومات الحساب
+                البنكي</div><div class="bankdetail"><span>اسم
+                  البنك</span><b>يُضاف من طرف صاحب الموقع</b></div><div
+                class="bankdetail"><span>اسم المستفيد</span><b>يُضاف من طرف صاحب
+                  الموقع</b></div><div class="bankdetail"><span>رقم الحساب /
+                  RIB</span><b>يُضاف من طرف صاحب الموقع</b></div><div
+                class="bankdetail"><span>المبلغ المطلوب</span><b class="total"
+                  id="pay-total">900 DH</b></div></div>
+            <div class="notice">هذه بيانات توضيحية فقط. يجب على صاحب الموقع
+              إدخال معلوماته البنكية الصحيحة قبل نشر الخدمة.</div>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0">رفع وصل الأداء</h3>
+            <label class="drop receipt"><b>＋ اختر صورة وصل التحويل</b><small>PNG
+                أو JPG أو PDF</small><input type="file" id="receipt"
+                accept="image/*,.pdf"></label>
+            <div class="receiptpreview" id="receipt-preview"><img
+                id="receipt-img" alt><span id="receipt-name"></span></div>
+            <div class="footnote">ارفع الوصل بعد إتمام التحويل. حالة الطلب ستبقى
+              «قيد التحقق» إلى أن يتأكد صاحب الموقع من وصول المبلغ.</div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">ملخص
+            اختيارك</h3><div class="kv"><span>أماكن الإعلان</span><b
+              id="pay-placements">شاشة التلفاز + الشاشة الخضراء</b></div><div
+            class="kv"><span>عدد الفيديوهات</span><b
+              id="pay-qty">3</b></div><div class="kv"><span>المبلغ
+              الإجمالي</span><b class="total" id="pay-total2">900
+              DH</b></div></div>
+        <div class="actions"><button class="btn ghost" onclick="showPage(1)">→
+            رجوع لتعديل الإعلان</button><button class="btn blue"
+            onclick="goReview()">التالي: مراجعة الطلب ←</button></div>
+      </section>
+
+      <section class="page" id="page3">
+        <div class="pagehead"><div><h1>راجع طلبك قبل الإرسال</h1><div
+              class="sub">تأكد من أماكن الإعلان والملفات ومعلومات
+              الأداء.</div></div><span class="tag">الخطوة 3 من 3</span></div>
+        <div class="summary">
+          <div class="summarycard"><h3>الإعلانات المختارة</h3><div
+              class="thumbs" id="review-ads"></div></div>
+          <div class="summarycard"><h3>تفاصيل الطلب</h3><div
+              class="kv"><span>أماكن الإعلان</span><b
+                id="review-placements"></b></div><div class="kv"><span>عدد
+                الفيديوهات</span><b id="review-qty"></b></div><div
+              class="kv"><span>المبلغ الإجمالي</span><b class="total"
+                id="review-total"></b></div><div class="kv"><span>وصل
+                الأداء</span><b id="review-receipt">لم يتم رفعه</b></div></div>
+          <div class="summarycard"><h3>وصل الأداء</h3><div
+              id="review-receipt-preview" class="sub">لم يتم اختيار وصل
+              بعد.</div></div>
+          <div class="summarycard"><h3>رسالة إلى صاحب الموقع
+              (اختيارية)</h3><textarea id="message" class="message"
+              placeholder="اكتب أي ملاحظة أو تفاصيل إضافية حول طلبك..."></textarea></div>
+        </div>
+        <div class="notice">عند الإرسال في هذا النموذج التجريبي، لن يتم تحويل
+          الأموال أو إرسال بريد إلكتروني حقيقي. سيتم عرض شاشة نجاح لمحاكاة تجربة
+          العميل.</div>
+        <div class="actions"><button class="btn ghost" onclick="showPage(2)">→
+            رجوع لمعلومات الدفع</button><button class="btn blue"
+            onclick="sendDemo()">تأكيد وإرسال الطلب ←</button></div>
+      </section>
+
+      <section class="page panel" id="page4">
+        <div class="success"><div class="successicon">✓</div><h1>تم إرسال طلبك
+            بنجاح!</h1><p class="sub">تم إنشاء طلب تجريبي. سيقوم صاحب الموقع
+            بمراجعة تفاصيله والتحقق من الأداء.</p><div class="status">● قيد
+            التحقق — Pending Verification</div><p><b>رقم الطلب:</b> <span
+              id="order-id">BRW-DEMO-0001</span></p><p class="sub">في الموقع
+            الحقيقي، سيتم إرسال الإعلانات ووصل الأداء والرسالة إلى البريد
+            الإلكتروني الخاص بصاحب الموقع.</p><button class="btn blue"
+            onclick="newDemo()">إنشاء طلب تجريبي جديد</button></div>
+      </section>
+      <div class="footnote" style="text-align:center;margin-top:22px">Briwa
+        Interactive Ad Studio — Prototype concept • نموذج تجريبي غير متصل بنظام
+        دفع أو بريد إلكتروني حقيقي.</div>
+    </main>
+    <div class="toast" id="toast"></div>
+    <script>
+const state={qty:3,files:{tv:null,green:null},urls:{tv:null,green:null},scales:{tv:1,green:1},positions:{tv:{x:0,y:0},green:{x:0,y:0}},receipt:null,receiptUrl:null};
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+function selected(which){return $(which==='tv'?'use-tv':'use-green').checked}
+function placements(){let a=[];if(selected('tv'))a.push('شاشة التلفاز');if(selected('green'))a.push('الشاشة الخضراء');return a}
+function unitPrice(){const tv=selected('tv'),green=selected('green');if(tv&&green)return 400;if(tv)return 150;if(green)return 300;return 0}
+function amount(){return state.qty*unitPrice()}
+function updateTotals(){['total','pay-total','pay-total2','review-total'].forEach(id=>{if($(id))$(id).textContent=amount()+' DH'});$('qty').textContent=state.qty;$('pay-qty').textContent=state.qty;$('pay-placements').textContent=placements().join(' + ')||'لم يتم اختيار مكان';$('review-qty').textContent=state.qty;$('review-placements').textContent=placements().join(' + ')||'لم يتم اختيار مكان';if($('unit-price'))$('unit-price').textContent=unitPrice()+' DH'}
+function setZoneVisible(which){$('zone-'+which).classList.toggle('off',!selected(which));$('card-'+which).style.opacity=selected(which)?'1':'.45';$('file-'+which).disabled=!selected(which)}
+['tv','green'].forEach(which=>{ $('use-'+which).addEventListener('change',()=>{setZoneVisible(which);updateTotals()}) })
+function mediaElement(which,url,file){const zone=$('zone-'+which);zone.querySelectorAll('.adcontent,.placeholder').forEach(e=>e.remove());let el;if(file.type.startsWith('video/')){el=document.createElement('video');el.src=url;el.autoplay=true;el.loop=true;el.muted=true;el.playsInline=true;el.addEventListener('loadeddata',()=>el.play().catch(()=>{}),{once:true})}else{el=document.createElement('img');el.src=url;el.alt='معاينة الإعلان';el.addEventListener('error',()=>toast('تعذر عرض الصورة، جرّب ملفاً آخر'),{once:true})}el.className='adcontent';el.style.transform=`translate(${state.positions[which].x}px,${state.positions[which].y}px) scale(${state.scales[which]})`;zone.appendChild(el)}
+['tv','green'].forEach(which=>{$('file-'+which).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')&&!f.type.startsWith('video/')){toast('نوع الملف غير مدعوم');return}state.files[which]=f;if(state.urls[which])URL.revokeObjectURL(state.urls[which]);state.urls[which]=URL.createObjectURL(f);mediaElement(which,state.urls[which],f);$('name-'+which).textContent='✓ '+f.name;toast('تم تحميل الإعلان بنجاح')})})
+function applyTransform(which){const el=$('zone-'+which).querySelector('.adcontent');if(el)el.style.transform=`translate(${state.positions[which].x}px,${state.positions[which].y}px) scale(${state.scales[which]})`}
+function adjust(which,act){let p=state.positions[which];if(act==='in')state.scales[which]=Math.min(2.5,state.scales[which]+.1);if(act==='out')state.scales[which]=Math.max(.5,state.scales[which]-.1);if(act==='left')p.x-=8;if(act==='right')p.x+=8;if(act==='up')p.y-=8;if(act==='down')p.y+=8;if(act==='reset'){state.scales[which]=1;p.x=0;p.y=0}applyTransform(which)}
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>adjust(b.dataset.target,b.dataset.action)));
+function enableDrag(which){const z=$('zone-'+which);let start=null;z.addEventListener('pointerdown',e=>{if(e.target.closest('.zonecap'))return;start={x:e.clientX,y:e.clientY,px:state.positions[which].x,py:state.positions[which].y};z.setPointerCapture(e.pointerId)});z.addEventListener('pointermove',e=>{if(!start)return;state.positions[which].x=start.px+(e.clientX-start.x);state.positions[which].y=start.py+(e.clientY-start.y);applyTransform(which)});z.addEventListener('pointerup',()=>start=null);z.addEventListener('pointercancel',()=>start=null)}
+enableDrag('tv');enableDrag('green');
+$('minus').onclick=()=>{state.qty=Math.max(1,state.qty-1);updateTotals()};$('plus').onclick=()=>{state.qty=Math.min(50,state.qty+1);updateTotals()};
+function resetAll(){['tv','green'].forEach(w=>{adjust(w,'reset')});toast('تمت إعادة ضبط المعاينة')}
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page'+n).classList.add('active');document.querySelectorAll('.step').forEach(s=>{let v=+s.dataset.step;s.classList.toggle('active',v===n);s.classList.toggle('done',v<n)});window.scrollTo({top:0,behavior:'smooth'})}
+function goPayment(){if(!placements().length){toast('اختر شاشة التلفاز أو الشاشة الخضراء أو كليهما');return}if(placements().some(p=>p==='شاشة التلفاز')&&!state.files.tv){toast('ارفع إعلان شاشة التلفاز أو ألغِ اختيارها');return}if(placements().some(p=>p==='الشاشة الخضراء')&&!state.files.green){toast('ارفع إعلان الشاشة الخضراء أو ألغِ اختيارها');return}updateTotals();showPage(2)}
+$('receipt').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;state.receipt=f;if(state.receiptUrl)URL.revokeObjectURL(state.receiptUrl);state.receiptUrl=URL.createObjectURL(f);$('receipt-preview').style.display='flex';$('receipt-name').textContent=f.name;if(f.type.startsWith('image/'))$('receipt-img').src=state.receiptUrl;else $('receipt-img').src='';toast('تم تحميل وصل الأداء')});
+function goReview(){if(!state.receipt){toast('يرجى رفع صورة وصل الأداء');return}updateTotals();let box=$('review-ads');box.innerHTML='';['tv','green'].forEach(w=>{if(!selected(w)||!state.files[w])return;let wrap=document.createElement('div');wrap.className='thumb';let f=state.files[w],media;if(f.type.startsWith('video/')){media=document.createElement('video');media.src=state.urls[w];media.muted=true}else{media=document.createElement('img');media.src=state.urls[w]}let label=document.createElement('span');label.textContent=w==='tv'?'شاشة التلفاز':'الشاشة الخضراء';wrap.append(media,label);box.append(wrap)});$('review-receipt').textContent=state.receipt.name;$('review-receipt-preview').textContent=state.receipt.name;showPage(3)}
+function sendDemo(){const id='BRW-'+new Date().getFullYear()+'-'+Math.floor(10000+Math.random()*89999);$('order-id').textContent=id;showPage(4)}
+function newDemo(){location.reload()}
+updateTotals();setZoneVisible('tv');setZoneVisible('green');
+</script>
+  </body></html>
